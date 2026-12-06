@@ -78,9 +78,9 @@ Recursos: F01 plataforma/autenticação, F02 eventos, F03 compra/vagas, F04 gate
 
 A onda 5 foi implementada em três branches simultâneos, cada um com seus próprios commits, e integrada por PRs:
 
-- F05 — API de parceiros: `feature/f05-api-parceiros` → PR #1
-- F06 — Check-in e painel: `feature/f06-checkin-painel` → PR #2
-- F07 — Cancelamento e estornos: `feature/f07-cancelamento` → PR #3
+- F05 — API de parceiros: `feature/f05-api-parceiros` → [PR #1](https://github.com/Rodrigo-CB-Fermiano/catraca/pull/1)
+- F06 — Check-in e painel: `feature/f06-checkin-painel` → [PR #3](https://github.com/Rodrigo-CB-Fermiano/catraca/pull/3)
+- F07 — Cancelamento e estornos: `feature/f07-cancelamento` → [PR #2](https://github.com/Rodrigo-CB-Fermiano/catraca/pull/2)
 
 ## Decisões técnicas
 
