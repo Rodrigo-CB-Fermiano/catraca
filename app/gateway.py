@@ -14,7 +14,10 @@ LONG = {"0003", "0004"}
 def delay_for(last4):
     """Atraso em segundos; modo acelerado apenas para testes locais."""
     if config.fast_gateway():
-        return 0.05
+        # Modo de teste: cartões comuns liquidam quase na hora, cartões lentos
+        # continuam lentos o suficiente para exercer cancelamento com resposta
+        # tardia sem esperar 30 s.
+        return 1.5 if last4 in LONG else 0.05
     low, high = (30.0, 40.0) if last4 in LONG else (2.0, 5.0)
     return random.uniform(low, high)
 

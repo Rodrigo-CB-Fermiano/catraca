@@ -49,7 +49,7 @@ class TestF04(unittest.TestCase):
 
     def test_modo_acelerado(self):
         with mock.patch.object(config, "fast_gateway", return_value=True):
-            self.assertEqual(gateway.delay_for("0003"), 0.05)
+            self.assertEqual(gateway.delay_for("0003"), 1.5)
 
     def test_aprovacao_e_recusa(self):
         approved = self._pending("0001")
