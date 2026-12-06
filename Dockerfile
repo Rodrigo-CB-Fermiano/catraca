@@ -13,4 +13,4 @@ COPY tests /app/tests
 
 EXPOSE 8080
 
-CMD ["python", "-m", "app.server"]
+CMD ["python", "-m", "app"]
