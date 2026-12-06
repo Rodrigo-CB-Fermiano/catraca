@@ -58,6 +58,21 @@ def init_db():
                 role TEXT NOT NULL CHECK (role IN ('participante','organizador')),
                 created_at TEXT NOT NULL
             );
+            CREATE TABLE IF NOT EXISTS events (
+                id TEXT PRIMARY KEY,
+                owner_id TEXT NOT NULL,
+                name TEXT NOT NULL,
+                starts_at TEXT NOT NULL,
+                location TEXT NOT NULL,
+                capacity INTEGER NOT NULL CHECK (capacity >= 1),
+                price_cents INTEGER NOT NULL CHECK (price_cents > 0),
+                status TEXT NOT NULL CHECK (status IN ('rascunho','publicado')),
+                cancelled INTEGER NOT NULL DEFAULT 0,
+                created_at TEXT NOT NULL,
+                FOREIGN KEY (owner_id) REFERENCES users(id)
+            );
+            CREATE INDEX IF NOT EXISTS idx_events_owner ON events(owner_id);
+            CREATE INDEX IF NOT EXISTS idx_events_status ON events(status, cancelled);
             """
         )
         conn.commit()
