@@ -73,6 +73,22 @@ def init_db():
             );
             CREATE INDEX IF NOT EXISTS idx_events_owner ON events(owner_id);
             CREATE INDEX IF NOT EXISTS idx_events_status ON events(status, cancelled);
+            CREATE TABLE IF NOT EXISTS tickets (
+                id TEXT PRIMARY KEY,
+                code TEXT NOT NULL UNIQUE,
+                event_id TEXT NOT NULL,
+                buyer_email TEXT NOT NULL,
+                buyer_user_id TEXT,
+                price_cents INTEGER NOT NULL,
+                status TEXT NOT NULL CHECK (status IN
+                    ('pending','confirmed','declined','cancelled','refunded')),
+                checked_in INTEGER NOT NULL DEFAULT 0,
+                card_last4 TEXT NOT NULL,
+                created_at TEXT NOT NULL,
+                FOREIGN KEY (event_id) REFERENCES events(id)
+            );
+            CREATE INDEX IF NOT EXISTS idx_tickets_event ON tickets(event_id, status);
+            CREATE INDEX IF NOT EXISTS idx_tickets_user ON tickets(buyer_user_id);
             """
         )
         conn.commit()
