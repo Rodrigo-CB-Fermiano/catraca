@@ -191,21 +191,24 @@ class TestF05(unittest.TestCase):
         outcomes = []
 
         def attempt(index):
-            opener = client()
             barrier.wait()
-            status, text, _ = call(
-                opener,
-                self.base + "/api/partner/events/%s/purchases" % event["id"],
-                data=json.dumps(
-                    {
-                        "buyerEmail": "carga%d@example.com" % index,
-                        "cardNumber": "4000000000000001",
-                    }
-                ),
-                method="POST",
-                headers=self.headers,
-            )
-            return status, json.loads(text)
+            try:
+                opener = client()
+                status, text, _ = call(
+                    opener,
+                    self.base + "/api/partner/events/%s/purchases" % event["id"],
+                    data=json.dumps(
+                        {
+                            "buyerEmail": "carga%d@example.com" % index,
+                            "cardNumber": "4000000000000001",
+                        }
+                    ),
+                    method="POST",
+                    headers=self.headers,
+                )
+                return status, json.loads(text)
+            except Exception as error:  # falha de rede não some silenciosamente
+                return 0, {"error": repr(error)}
 
         threads = [
             threading.Thread(target=lambda i=i: outcomes.append(attempt(i)))

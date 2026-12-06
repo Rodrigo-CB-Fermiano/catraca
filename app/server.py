@@ -52,6 +52,13 @@ def start_workers():
             start()
 
 
+class CatracaServer(ThreadingHTTPServer):
+    """Servidor com fila maior para rajadas de 30+ conexões simultâneas."""
+
+    request_queue_size = 256
+    daemon_threads = True
+
+
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
@@ -126,7 +133,7 @@ def make_server(host="127.0.0.1", port_number=0):
     load_all()
     run_startup()
     start_workers()
-    return ThreadingHTTPServer((host, port_number), Handler)
+    return CatracaServer((host, port_number), Handler)
 
 
 def main():
@@ -134,7 +141,7 @@ def main():
     load_all()
     run_startup()
     start_workers()
-    server = ThreadingHTTPServer(("0.0.0.0", config.port()), Handler)
+    server = CatracaServer(("0.0.0.0", config.port()), Handler)
     print("Catraca ouvindo na porta %d" % config.port(), flush=True)
     server.serve_forever()
 
