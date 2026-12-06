@@ -8,6 +8,7 @@ services:
     environment:
       CATRACA_DB: /app/data/catraca.db
       CATRACA_PORT: "8080"
+      CATRACA_GATEWAY_FAST: ${CATRACA_GATEWAY_FAST:-0}
     labels:
       catraca.project: catraca
     restart: unless-stopped

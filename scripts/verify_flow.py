@@ -135,7 +135,7 @@ def main():
     new_participant.login("ana.nova@example.com")
 
     e1 = create_event(a, "E1 Jazz", 2, 100, publish=False)
-    status, listing, _ = a.api("GET", "/api/partner/events")
+    status, listing = a.api("GET", "/api/partner/events")
     check("passo 2: rascunho fora da API", event_from_list(listing or [], e1) is None)
     status, body, _ = a.request("GET", "/")
     check("passo 2: rascunho fora da vitrine", "E1 Jazz" not in body)
@@ -155,7 +155,7 @@ def main():
 
     status, _, _ = a.request("POST", "/org/events/%s/publish" % e1, form={})
     check("passo 4: publicação", status == 303)
-    _, listing, _ = a.api("GET", "/api/partner/events")
+    _, listing = a.api("GET", "/api/partner/events")
     item = event_from_list(listing or [], e1)
     check(
         "passo 4: E1 na API com 2 vagas e 10000 centavos",
@@ -178,7 +178,7 @@ def main():
     check("passo 5: código em Meus ingressos", code1 is not None)
 
     # Passo 6: compra pela API com cartão recusado demorado.
-    status, purchase, _ = a.api(
+    status, purchase = a.api(
         "POST",
         "/api/partner/events/%s/purchases" % e1,
         {"buyerEmail": "t2@example.com", "cardNumber": CARD_DECLINED},
@@ -190,11 +190,11 @@ def main():
     )
     t2 = purchase["ticketId"]
     code2 = purchase["code"]
-    _, listing, _ = a.api("GET", "/api/partner/events")
+    _, listing = a.api("GET", "/api/partner/events")
     check("passo 6: vagas zero", event_from_list(listing or [], e1)["availableSeats"] == 0)
 
     # Passo 7: sold out na API e na vitrine.
-    status, error, _ = a.api(
+    status, error = a.api(
         "POST",
         "/api/partner/events/%s/purchases" % e1,
         {"buyerEmail": "t3@example.com", "cardNumber": CARD_OK},
@@ -210,9 +210,9 @@ def main():
             lambda: a.api("GET", "/api/partner/tickets/%s" % t2)[1]["status"] == "declined"
         ),
     )
-    _, listing, _ = a.api("GET", "/api/partner/events")
+    _, listing = a.api("GET", "/api/partner/events")
     check("passo 8: uma vaga liberada", event_from_list(listing or [], e1)["availableSeats"] == 1)
-    status, t3, _ = a.api(
+    status, t3 = a.api(
         "POST",
         "/api/partner/events/%s/purchases" % e1,
         {"buyerEmail": "t3@example.com", "cardNumber": CARD_OK},
@@ -251,7 +251,7 @@ def main():
         },
     )
     check("passo 9: aumentar lotação e preço aceitos", status == 303)
-    status, t4, _ = a.api(
+    status, t4 = a.api(
         "POST",
         "/api/partner/events/%s/purchases" % e1,
         {"buyerEmail": "t4@example.com", "cardNumber": CARD_OK},
@@ -294,7 +294,7 @@ def main():
     _, direct, _ = b.request("GET", "/org/events/%s" % e1)
     check("passo 11: B não abre E1", "E1 Jazz" not in direct and "Bar de teste" not in direct)
     e2 = create_event(b, "E2 B", 1, 20)
-    status, purchase, _ = b.api(
+    status, purchase = b.api(
         "POST",
         "/api/partner/events/%s/purchases" % e2,
         {"buyerEmail": "c3@example.com", "cardNumber": CARD_OK},
@@ -310,12 +310,12 @@ def main():
 
     # Passos 12–14: cancelamento com resposta tardia.
     e3 = create_event(a, "E3 Cancel", 5, 50)
-    status, t5, _ = a.api(
+    status, t5 = a.api(
         "POST",
         "/api/partner/events/%s/purchases" % e3,
         {"buyerEmail": "t5@example.com", "cardNumber": CARD_SLOW_OK},
     )
-    status, t6, _ = a.api(
+    status, t6 = a.api(
         "POST",
         "/api/partner/events/%s/purchases" % e3,
         {"buyerEmail": "t6@example.com", "cardNumber": CARD_OK},
@@ -329,9 +329,9 @@ def main():
     )
     status, _, _ = a.request("POST", "/org/events/%s/cancel" % e3, form={})
     check("passo 12: cancelamento", status == 303)
-    _, listing, _ = a.api("GET", "/api/partner/events")
+    _, listing = a.api("GET", "/api/partner/events")
     check("passo 13: E3 fora da API", event_from_list(listing or [], e3) is None)
-    status, error, _ = a.api(
+    status, error = a.api(
         "POST",
         "/api/partner/events/%s/purchases" % e3,
         {"buyerEmail": "x@example.com", "cardNumber": CARD_OK},
@@ -370,7 +370,7 @@ def main():
         def attempt(index):
             barrier.wait()
             session = Session()
-            status, _, _ = session.api(
+            status, _ = session.api(
                 "POST",
                 "/api/partner/events/%s/purchases" % event_id,
                 {
@@ -397,17 +397,17 @@ def main():
         ("GET", "/api/partner/tickets/nope", None),
         ("POST", "/api/partner/events/%s/purchases" % e1, {"buyerEmail": "x@y.com", "cardNumber": CARD_OK}),
     ]:
-        status, error, _ = a.api(method, path, payload, key=None)
+        status, error = a.api(method, path, payload, key=None)
         check("passo 16: 401 sem chave em %s" % path, status == 401 and error["error"] == "unauthorized")
-        status, error, _ = a.api(method, path, payload, key="chave-errada")
+        status, error = a.api(method, path, payload, key="chave-errada")
         check("passo 16: 401 chave errada em %s" % path, status == 401 and error["error"] == "unauthorized")
-    status, error, _ = a.api(
+    status, error = a.api(
         "POST",
         "/api/partner/events/%s/purchases" % e1,
         {"buyerEmail": "x@example.com", "cardNumber": "123"},
     )
     check("passo 16: 422 invalid_request", status == 422 and error["error"] == "invalid_request")
-    status, error, _ = a.api("GET", "/api/partner/tickets/tkt_inexistente")
+    status, error = a.api("GET", "/api/partner/tickets/tkt_inexistente")
     check("passo 16: 404 ticket_not_found", status == 404 and error["error"] == "ticket_not_found")
 
     print("\n%s" % ("FLUXO APROVADO" if not FAILURES else "FALHAS: %s" % ", ".join(FAILURES)))
