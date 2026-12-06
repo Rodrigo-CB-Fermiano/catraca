@@ -1,0 +1,25 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - catraca_data:/app/data
+    environment:
+      CATRACA_DB: /app/data/catraca.db
+      CATRACA_PORT: "8080"
+    labels:
+      catraca.project: catraca
+    restart: unless-stopped
+
+  test:
+    build: .
+    environment:
+      CATRACA_DB: /tmp/catraca-test.db
+      CATRACA_GATEWAY_FAST: "1"
+    command: ["python", "-m", "unittest", "discover", "-s", "tests", "-t", ".", "-v"]
+    labels:
+      catraca.project: catraca
+
+volumes:
+  catraca_data:
