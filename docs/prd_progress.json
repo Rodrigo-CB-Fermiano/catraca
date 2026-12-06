@@ -1,0 +1,64 @@
+{
+  "project": "Catraca",
+  "source_brief": "desafio_tecnico.txt",
+  "prd": "docs/PRD.md",
+  "updated_at": "2026-12-06",
+  "features": [
+    {
+      "id": "F01",
+      "name": "Plataforma-base, autenticação e semente",
+      "wave": 1,
+      "status": "specificado",
+      "report": null,
+      "evaluation": {"status": "not_run"}
+    },
+    {
+      "id": "F02",
+      "name": "Gestão de eventos do organizador",
+      "wave": 2,
+      "status": "specificado",
+      "report": null,
+      "evaluation": {"status": "not_run"}
+    },
+    {
+      "id": "F03",
+      "name": "Compra na vitrine e ocupação de vagas",
+      "wave": 3,
+      "status": "specificado",
+      "report": null,
+      "evaluation": {"status": "not_run"}
+    },
+    {
+      "id": "F04",
+      "name": "Gateway simulado e liquidação assíncrona",
+      "wave": 4,
+      "status": "specificado",
+      "report": null,
+      "evaluation": {"status": "not_run"}
+    },
+    {
+      "id": "F05",
+      "name": "API de parceiros",
+      "wave": 5,
+      "status": "specificado",
+      "report": null,
+      "evaluation": {"status": "not_run"}
+    },
+    {
+      "id": "F06",
+      "name": "Check-in e painel do organizador",
+      "wave": 5,
+      "status": "specificado",
+      "report": null,
+      "evaluation": {"status": "not_run"}
+    },
+    {
+      "id": "F07",
+      "name": "Cancelamento de evento e estornos",
+      "wave": 5,
+      "status": "specificado",
+      "report": null,
+      "evaluation": {"status": "not_run"}
+    }
+  ]
+}
