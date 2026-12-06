@@ -15,6 +15,16 @@ class PurchaseError(Exception):
         super().__init__(message or code)
 
 
+# O gateway registra seu agendador aqui na inicialização (F04). Testes de
+# domínio que não sobem o servidor não agendam liquidação nenhuma.
+_gateway_hook = None
+
+
+def set_gateway_hook(function):
+    global _gateway_hook
+    _gateway_hook = function
+
+
 def validate_card(card_number):
     return bool(_CARD.fullmatch(str(card_number or "")))
 
@@ -128,6 +138,8 @@ def create_ticket(event_id, buyer_email, card_number, buyer_user_id=None):
                 datetime.now(timezone.utc).isoformat(),
             ),
         )
+    if _gateway_hook is not None:
+        _gateway_hook(ticket_id, card[-4:])
     return get_ticket(ticket_id)
 
 
