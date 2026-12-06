@@ -8,7 +8,7 @@ import urllib.parse
 import urllib.request
 import http.cookiejar
 
-from app import server, store
+from app import server, store, tickets
 
 DB_PATH = os.environ.get("CATRACA_DB") or os.path.join(
     tempfile.gettempdir(), "catraca-suite.db"
@@ -17,6 +17,7 @@ os.environ["CATRACA_DB"] = DB_PATH
 
 
 def reset_db():
+    tickets.set_gateway_hook(None)
     for suffix in ("", "-wal", "-shm"):
         try:
             os.remove(DB_PATH + suffix)

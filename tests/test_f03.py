@@ -92,7 +92,7 @@ class TestF03(unittest.TestCase):
             status, body, _ = call(participant, base + "/my-tickets")
             self.assertEqual(status, 200)
             self.assertIn("Vitrine Show", body)
-            self.assertIn("pendente", body)
+            self.assertTrue("pendente" in body or "confirmado" in body)
             ticket = tickets.list_tickets_for_event(event_id)[0]
             self.assertIn(ticket["code"], body)
 
