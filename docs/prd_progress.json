@@ -2,63 +2,63 @@
   "project": "Catraca",
   "source_brief": "desafio_tecnico.txt",
   "prd": "docs/PRD.md",
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-10",
   "features": [
     {
       "id": "F01",
       "name": "Plataforma-base, autenticação e semente",
       "wave": 1,
-      "status": "specificado",
-      "report": null,
-      "evaluation": {"status": "not_run"}
+      "status": "aprovado",
+      "report": "docs/F01-plataforma-base-autenticacao-e-semente/reports/2026-12-10-avaliacao.md",
+      "evaluation": {"status": "passed", "date": "2026-12-10", "commit": "4367bad288563e63d2f901f314161e943985dd13"}
     },
     {
       "id": "F02",
       "name": "Gestão de eventos do organizador",
       "wave": 2,
-      "status": "specificado",
-      "report": null,
-      "evaluation": {"status": "not_run"}
+      "status": "aprovado",
+      "report": "docs/F02-gestao-de-eventos-do-organizador/reports/2026-12-06-avaliacao.md",
+      "evaluation": {"status": "passed", "date": "2026-12-10", "commit": "1db76a9d840e70f406a79f02ce4e5c1cab374ba1"}
     },
     {
       "id": "F03",
       "name": "Compra na vitrine e ocupação de vagas",
       "wave": 3,
-      "status": "specificado",
-      "report": null,
-      "evaluation": {"status": "not_run"}
+      "status": "aprovado",
+      "report": "docs/F03-compra-na-vitrine-e-ocupacao-de-vagas/reports/2026-12-10-avaliacao.md",
+      "evaluation": {"status": "passed", "date": "2026-12-10", "commit": "4367bad288563e63d2f901f314161e943985dd13"}
     },
     {
       "id": "F04",
       "name": "Gateway simulado e liquidação assíncrona",
       "wave": 4,
-      "status": "specificado",
-      "report": null,
-      "evaluation": {"status": "not_run"}
+      "status": "aprovado",
+      "report": "docs/F04-gateway-simulado-e-liquidacao-assincrona/reports/2026-12-10-avaliacao.md",
+      "evaluation": {"status": "passed", "date": "2026-12-10", "commit": "4367bad288563e63d2f901f314161e943985dd13"}
     },
     {
       "id": "F05",
       "name": "API de parceiros",
       "wave": 5,
-      "status": "specificado",
-      "report": null,
-      "evaluation": {"status": "not_run"}
+      "status": "aprovado",
+      "report": "docs/F05-api-de-parceiros/reports/2026-12-10-avaliacao.md",
+      "evaluation": {"status": "passed", "date": "2026-12-10", "commit": "4367bad288563e63d2f901f314161e943985dd13"}
     },
     {
       "id": "F06",
       "name": "Check-in e painel do organizador",
       "wave": 5,
-      "status": "specificado",
-      "report": null,
-      "evaluation": {"status": "not_run"}
+      "status": "aprovado",
+      "report": "docs/F06-check-in-e-painel-do-organizador/reports/2026-12-10-avaliacao.md",
+      "evaluation": {"status": "passed", "date": "2026-12-10", "commit": "4367bad288563e63d2f901f314161e943985dd13"}
     },
     {
       "id": "F07",
       "name": "Cancelamento de evento e estornos",
       "wave": 5,
-      "status": "specificado",
-      "report": null,
-      "evaluation": {"status": "not_run"}
+      "status": "aprovado",
+      "report": "docs/F07-cancelamento-de-evento-e-estornos/reports/2026-12-10-avaliacao.md",
+      "evaluation": {"status": "passed", "date": "2026-12-10", "commit": "4367bad288563e63d2f901f314161e943985dd13"}
     }
   ]
 }
